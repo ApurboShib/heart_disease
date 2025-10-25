@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: heart-disease-prediction
+    env: docker
+    docker:
+      dockerfile: Dockerfile
+    port: 8000
+    envVars:
+      - key: PYTHONPATH
+        value: /app

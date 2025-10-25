@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  heart-disease-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONPATH=/app
+    volumes:
+      - ./app:/app/app
+    restart: unless-stopped
+
+  test:
+    build: .
+    command: ["python", "-c", "import requests; print('Testing API...')"]
+    depends_on:
+      - heart-disease-api
